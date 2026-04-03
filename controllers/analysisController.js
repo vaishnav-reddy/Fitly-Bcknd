@@ -18,7 +18,7 @@ export const analyzeImage = async (req, res) => {
     const imageBytes = fs.readFileSync(filePath).toString('base64');
     const mimeType = mime.lookup(filePath) || 'image/jpeg';
 
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
 
     const result = await model.generateContent([
       { inlineData: { mimeType, data: imageBytes } },
